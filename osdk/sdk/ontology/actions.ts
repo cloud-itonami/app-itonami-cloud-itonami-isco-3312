@@ -1,6 +1,3 @@
-export { activateGovernorPolicy } from './actions/activateGovernorPolicy.js';
-export { escalateForApproval } from './actions/escalateForApproval.js';
-export { intakeLoanFile } from './actions/intakeLoanFile.js';
-export { renderUnderwritingDecision } from './actions/renderUnderwritingDecision.js';
-export { sealAuditLedgerEntry } from './actions/sealAuditLedgerEntry.js';
-export { verifyIncomeDocument } from './actions/verifyIncomeDocument.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

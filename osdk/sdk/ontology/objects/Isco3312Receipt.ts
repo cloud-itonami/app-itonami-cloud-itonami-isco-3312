@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LoanFile } from './LoanFile.js';
+import type { Isco3312SchemeEntry } from './Isco3312SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BorrowerIdentity {
+export namespace Isco3312Receipt {
   export type PropertyKeys =
-    | 'consentGranted'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'identityType'
-    | 'isVerified'
-    | 'legalName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationDate';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentLoanFile: $SingleLinkAccessor<LoanFile>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3312SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentGranted'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentGranted: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace BorrowerIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace BorrowerIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'IdentityType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly identityType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace BorrowerIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationDate'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationDate: $PropType['timestamp'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BorrowerIdentity, BorrowerIdentity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3312Receipt, Isco3312Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BorrowerIdentity.Props = keyof BorrowerIdentity.Props,
-  > = $Osdk.Instance<BorrowerIdentity, OPTIONS, K>;
+    K extends keyof Isco3312Receipt.Props = keyof Isco3312Receipt.Props,
+  > = $Osdk.Instance<Isco3312Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BorrowerIdentity.Props = keyof BorrowerIdentity.Props,
+    K extends keyof Isco3312Receipt.Props = keyof Isco3312Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BorrowerIdentity extends $ObjectTypeDefinition {
+export interface Isco3312Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BorrowerIdentity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3312Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BorrowerIdentity.ObjectSet;
-    props: BorrowerIdentity.Props;
-    linksType: BorrowerIdentity.Links;
-    strictProps: BorrowerIdentity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BorrowerIdentity';
-    description: 'Verified identity record for a loan applicant, managed through the identity module for KYC and regulatory compliance.';
-    displayName: 'Borrower Identity';
+    objectSet: Isco3312Receipt.ObjectSet;
+    props: Isco3312Receipt.Props;
+    linksType: Isco3312Receipt.Links;
+    strictProps: Isco3312Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3312Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3312.';
+    displayName: 'ISCO-3312 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface BorrowerIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentLoanFile: $ObjectMetadata.Link<LoanFile, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3312SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentGranted'
+       *   display name: 'CanonicalTargetId'
        */
-      consentGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface BorrowerIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface BorrowerIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IdentityType'
+       *   display name: 'OntologyVerificationState'
        */
-      identityType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'ReceiptId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'RepositoryAnchorId'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface BorrowerIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationDate'
+       *   display name: 'VerifiedAt'
        */
-      verificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BorrowerIdentity';
+    rid: 'ri.Isco3312Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BorrowerIdentity = {
+export const Isco3312Receipt = {
   type: 'object',
-  apiName: 'BorrowerIdentity',
+  apiName: 'Isco3312Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BorrowerIdentity',
+    rid: 'ri.Isco3312Receipt',
   },
-} satisfies BorrowerIdentity & { internalDoNotUseMetadata: { rid: string } } as BorrowerIdentity;
+} satisfies Isco3312Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3312Receipt;
